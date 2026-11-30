@@ -1,0 +1,106 @@
+<<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pac-Nutri - Feira Saudável</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo">
+    <!-- Cabeçalho com placar, vidas, rodada e botão de tema -->
+    <header class="painel-topo">
+      <div class="titulo-area">
+        <h1>🍎 Pac-Nutri</h1>
+        <span class="subtitulo">Feira Saudável • 8º Ano</span>
+      </div>
+      
+      <div class="status-grupo">
+        <div class="badge" aria-label="Rodada atual">
+          <span>Fase:</span>
+          <strong id="texto-rodada">1/5</strong>
+        </div>
+        <div class="badge" aria-label="Pontuação">
+          <span>Pontos:</span>
+          <strong id="texto-pontos">0</strong>
+        </div>
+        <div class="badge vidas" aria-label="Vidas restantes">
+          <span>Vidas:</span>
+          <strong id="texto-vidas">❤️❤️❤️</strong>
+        </div>
+        <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro ou escuro">
+          🌓 Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra com o desafio da rodada -->
+    <section class="painel-desafio" aria-live="polite">
+      <div class="desafio-texto">
+        <span class="etiqueta-desafio">DESAFIO DA RODADA:</span>
+        <strong id="texto-desafio">Carregando missão...</strong>
+      </div>
+      <div class="restantes-box">
+        <span>Faltam comer:</span>
+        <strong id="texto-restantes">0</strong>
+      </div>
+    </section>
+
+    <!-- Mensagem educativa rápida (explica por que acertou ou errou) -->
+    <div id="barra-feedback" class="barra-feedback neutro" role="status" aria-live="polite">
+      Use as setas do teclado ou os botões abaixo para guiar o comilão na feira!
+    </div>
+
+    <!-- Área principal do labirinto -->
+    <section class="area-arena">
+      <canvas id="tela-jogo" width="440" height="360" aria-label="Tabuleiro do labirinto da feira livre"></canvas>
+
+      <!-- Tela inicial sobreposta -->
+      <div id="overlay-inicio" class="overlay-tela">
+        <div class="card-overlay">
+          <h2>Bem-vindo ao Pac-Nutri!</h2>
+          <p>Ajude o comilão a percorrer a feira livre e comer <strong>todos os alimentos saudáveis</strong> pedidos em cada fase.</p>
+          <ul class="lista-regras">
+            <li>✅ Coma os alimentos certos do desafio até acabar a fase.</li>
+            <li>❌ Fuja dos alimentos errados e dos bicho-vilões (excesso de açúcar e gordura)!</li>
+          </ul>
+          <button id="btn-iniciar" class="btn-principal" type="button">Começar a Jogar</button>
+        </div>
+      </div>
+
+      <!-- Tela de fim de jogo (vitória ou derrota) -->
+      <div id="overlay-fim" class="overlay-tela oculto">
+        <div class="card-overlay">
+          <h2 id="titulo-fim">Fim de Jogo!</h2>
+          <p id="resumo-fim">Você completou sua jornada na feira saudável.</p>
+          <div class="placar-final">
+            <div>
+              <span>Pontuação Final</span>
+              <strong id="pontos-finais">0</strong>
+            </div>
+            <div>
+              <span>Tempo Total</span>
+              <strong id="tempo-final">0s</strong>
+            </div>
+          </div>
+          <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles direcionais para celular e tablet (botões maiores que 44px) -->
+    <section class="controles-mobile" aria-label="Controles de direção">
+      <div class="linha-controle">
+        <button class="btn-direcional" data-dir="cima" type="button" aria-label="Mover para cima">⬆️</button>
+      </div>
+      <div class="linha-controle">
+        <button class="btn-direcional" data-dir="esquerda" type="button" aria-label="Mover para esquerda">⬅️</button>
+        <button class="btn-direcional" data-dir="baixo" type="button" aria-label="Mover para baixo">⬇️</button>
+        <button class="btn-direcional" data-dir="direita" type="button" aria-label="Mover para direita">➡️</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

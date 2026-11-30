@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  
+  <rect width="800" height="450" fill="#fef9c3" />
+
+  
+  <rect x="0" y="0" width="100" height="55" fill="#16a34a" />
+  <rect x="100" y="0" width="100" height="55" fill="#ffffff" />
+  <rect x="200" y="0" width="100" height="55" fill="#16a34a" />
+  <rect x="300" y="0" width="100" height="55" fill="#ffffff" />
+  <rect x="400" y="0" width="100" height="55" fill="#16a34a" />
+  <rect x="500" y="0" width="100" height="55" fill="#ffffff" />
+  <rect x="600" y="0" width="100" height="55" fill="#16a34a" />
+  <rect x="700" y="0" width="100" height="55" fill="#ffffff" />
+  <line x1="0" y1="55" x2="800" y2="55" stroke="#15803d" stroke-width="4" />
+
+  
+  <rect x="50" y="85" width="700" height="325" rx="20" fill="#fefce8" stroke="#16a34a" stroke-width="6" />
+  <rect x="90" y="120" width="140" height="24" rx="8" fill="#15803d" />
+  <rect x="570" y="120" width="140" height="24" rx="8" fill="#15803d" />
+  <rect x="90" y="345" width="180" height="24" rx="8" fill="#15803d" />
+  <rect x="530" y="345" width="180" height="24" rx="8" fill="#15803d" />
+
+  
+  <path d="M 220 245 L 268 215 A 55 55 0 1 0 268 275 Z" fill="#facc15" stroke="#854d0e" stroke-width="4" />
+  <circle cx="222" cy="215" r="6" fill="#1e293b" />
+
+  
+  <circle cx="315" cy="245" r="7" fill="#f97316" />
+  <circle cx="355" cy="245" r="7" fill="#f97316" />
+
+  
+  <g transform="translate(415, 245)">
+    <rect x="-12" y="22" width="7" height="8" rx="2" fill="#475569" />
+    <rect x="5" y="22" width="7" height="8" rx="2" fill="#475569" />
+    <circle cx="0" cy="4" r="22" fill="#ef4444" stroke="#991b1b" stroke-width="3" />
+    <path d="M 0 -18 Q 10 -30 18 -20 Q 10 -12 0 -18" fill="#22c55e" />
+    <circle cx="-6" cy="0" r="2.5" fill="#1e293b" />
+    <circle cx="6" cy="0" r="2.5" fill="#1e293b" />
+  </g>
+
+  
+  <g transform="translate(550, 245)">
+    <path d="M -25 22 L -25 -5 A 25 25 0 0 1 25 -5 L 25 22 L 15 14 L 5 22 L -5 14 L -15 22 Z" fill="#8b5cf6" stroke="#4c1d95" stroke-width="3" />
+    <circle cx="-8" cy="-4" r="5" fill="#ffffff" />
+    <circle cx="8" cy="-4" r="5" fill="#ffffff" />
+    <circle cx="-8" cy="-4" r="2.5" fill="#1e293b" />
+    <circle cx="8" cy="-4" r="2.5" fill="#1e293b" />
+  </g>
+
+  
+  <text x="400" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="48" font-weight="900" fill="#15803d">PAC-NUTRI</text>
+  <text x="400" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#ea580c">Feira Saudável • Ciências (8º Ano)</text>
+  <text x="400" y="395" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#475569">Criado por Diogo • Sala 3</text>
+</svg>

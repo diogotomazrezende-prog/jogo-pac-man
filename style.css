@@ -1,0 +1,343 @@
+/* Variáveis de cores - Tema Claro (Feira Livre de dia) */
+:root {
+  --cor-fundo: #fef9c3;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-borda: #eab308;
+  --cor-primaria: #16a34a;
+  --cor-primaria-hover: #15803d;
+  --cor-destaque: #f97316;
+  --cor-piso-labirinto: #fefce8;
+  --cor-parede-labirinto: #15803d;
+  --cor-parede-borda: #166534;
+  --cor-acerto-bg: #dcfce7;
+  --cor-acerto-texto: #14532d;
+  --cor-erro-bg: #fee2e2;
+  --cor-erro-texto: #7f1d1d;
+  --cor-neutro-bg: #e0f2fe;
+  --cor-neutro-texto: #0c4a6e;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Variáveis de cores - Tema Escuro (Feira Noturna) */
+[data-theme="dark"] {
+  --cor-fundo: #0f172a;
+  --cor-cartao: #1e293b;
+  --cor-texto: #f8fafc;
+  --cor-texto-suave: #cbd5e1;
+  --cor-borda: #ca8a04;
+  --cor-primaria: #22c55e;
+  --cor-primaria-hover: #16a34a;
+  --cor-destaque: #fb923c;
+  --cor-piso-labirinto: #0b1120;
+  --cor-parede-labirinto: #047857;
+  --cor-parede-borda: #10b981;
+  --cor-acerto-bg: #064e3b;
+  --cor-acerto-texto: #a7f3d0;
+  --cor-erro-bg: #7f1d1d;
+  --cor-erro-texto: #fecaca;
+  --cor-neutro-bg: #1e3a8a;
+  --cor-neutro-texto: #bfdbfe;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container-jogo {
+  width: 100%;
+  max-width: 640px;
+  background-color: var(--cor-cartao);
+  border: 3px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cabeçalho */
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px dashed var(--cor-borda);
+  padding-bottom: 10px;
+}
+
+.titulo-area h1 {
+  font-size: 1.4rem;
+  color: var(--cor-primaria);
+  line-height: 1.1;
+}
+
+.subtitulo {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.status-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background-color: var(--cor-piso-labirinto);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Botões com tamanho mínimo garantido de 44x44 pixels */
+button {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-secundario {
+  background-color: var(--cor-piso-labirinto);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-borda);
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+
+.btn-principal {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-size: 1.05rem;
+  padding: 12px 24px;
+  box-shadow: 0 4px 0 var(--cor-parede-borda);
+}
+
+.btn-principal:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* Painel de Desafio */
+.painel-desafio {
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.desafio-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.etiqueta-desafio {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  opacity: 0.95;
+}
+
+.desafio-texto strong {
+  font-size: 1.05rem;
+}
+
+.restantes-box {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 90px;
+}
+
+.restantes-box span {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.restantes-box strong {
+  font-size: 1.2rem;
+}
+
+/* Barra de Feedback Educativo */
+.barra-feedback {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barra-feedback.neutro {
+  background-color: var(--cor-neutro-bg);
+  color: var(--cor-neutro-texto);
+}
+
+.barra-feedback.acerto {
+  background-color: var(--cor-acerto-bg);
+  color: var(--cor-acerto-texto);
+}
+
+.barra-feedback.erro {
+  background-color: var(--cor-erro-bg);
+  color: var(--cor-erro-texto);
+}
+
+/* Arena do Canvas */
+.area-arena {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--cor-piso-labirinto);
+  border: 3px solid var(--cor-parede-borda);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+/* Telas de Início e Fim */
+.overlay-tela {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay-tela.oculto {
+  display: none;
+}
+
+.card-overlay {
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  border: 3px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-overlay h2 {
+  color: var(--cor-primaria);
+  font-size: 1.4rem;
+}
+
+.lista-regras {
+  list-style: none;
+  text-align: left;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--cor-piso-labirinto);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.placar-final {
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--cor-piso-labirinto);
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--cor-borda);
+}
+
+.placar-final span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.placar-final strong {
+  font-size: 1.3rem;
+  color: var(--cor-destaque);
+}
+
+/* Controles para celular */
+.controles-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.linha-controle {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-direcional {
+  width: 56px;
+  height: 56px;
+  font-size: 1.4rem;
+  background-color: var(--cor-piso-labirinto);
+  border: 2px solid var(--cor-borda);
+  color: var(--cor-texto);
+  box-shadow: 0 3px 0 var(--cor-borda);
+  touch-action: manipulation;
+}
+
+/* Respeita a preferência do aparelho por menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

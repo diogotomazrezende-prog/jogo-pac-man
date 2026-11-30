@@ -1,0 +1,17 @@
+
+  {
+  "slug": "pac-nutri",
+  "title": "Pac-Nutri",
+  "author": "Diogo",
+  "authorClass": "8º Ano - Sala 3",
+  "discipline": "Ciências",
+  "grades": ["8º ano"],
+  "tags": ["alimentação saudável", "nutrientes", "ciências", "labirinto"],
+  "description": "Percorra o labirinto da feira livre e coma todos os alimentos saudáveis pedidos em cada fase, fugindo dos ultraprocessados e do excesso de açúcar.",
+  "instructions": "Use as setas do teclado (ou WASD) no computador, ou os botões direcionais na tela do celular, para guiar o comilão e coletar os alimentos certos de cada desafio.",
+  "duration": "3 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-30"
+}
