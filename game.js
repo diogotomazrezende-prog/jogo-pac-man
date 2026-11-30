@@ -1,5 +1,3 @@
-/*
- * // Elementos da tela
 const tela = document.getElementById("tela-jogo");
 const pincel = tela.getContext("2d");
 
@@ -22,10 +20,8 @@ const btnReiniciar = document.getElementById("btn-reiniciar");
 const btnTema = document.getElementById("btn-tema");
 const botoesDirecionais = document.querySelectorAll(".btn-direcional");
 
-// Verifica se o aparelho prefere menos animação
 const prefereMenosAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Tamanho de cada quadrado do labirinto (11 colunas x 9 linhas = 440x360 pixels)
 const TAMANHO_BLOCO = 40;
 const COLUNAS = 11;
 const LINHAS = 9;
@@ -43,7 +39,7 @@ const MAPA_BASE = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 ];
 
-// As 5 rodadas com conteúdo de Ciências (Alimentação Saudável)
+// As 5 rodadas com conteudo de Ciencias (Alimentacao Saudavel)
 const RODADAS = [
   {
     numero: 1,
@@ -51,26 +47,26 @@ const RODADAS = [
     velocidadeVilao: 900,
     quantidadeViloes: 1,
     itens: [
-      { emoji: "🍎", nome: "Maçã", certo: true, motivo: "A maçã é rica em fibras e vitaminas que protegem o corpo!" },
-      { emoji: "🥦", nome: "Brócolis", certo: true, motivo: "O brócolis fortalece a imunidade com vitaminas e minerais!" },
-      { emoji: "🍌", nome: "Banana", certo: true, motivo: "A banana fornece energia saudável e potássio para os músculos!" },
-      { emoji: "🥕", nome: "Cenoura", certo: true, motivo: "A cenoura tem vitamina A, ótima para a visão e a pele!" },
-      { emoji: "🥤", nome: "Refrigerante", certo: false, motivo: "Refrigerante é ultraprocessado e tem excesso de açúcar!" },
-      { emoji: "🍟", nome: "Batata frita", certo: false, motivo: "Fritura de pacote tem excesso de gordura e sódio!" }
+      { emoji: "\uD83C\uDF4E", nome: "Ma\u00e7\u00e3", certo: true, motivo: "A ma\u00e7\u00e3 \u00e9 rica em fibras e vitaminas que protegem o corpo!" },
+      { emoji: "\uD83E\uDD66", nome: "Br\u00f3colis", certo: true, motivo: "O br\u00f3colis fortalece a imunidade com vitaminas e minerais!" },
+      { emoji: "\uD83C\uDF4C", nome: "Banana", certo: true, motivo: "A banana fornece energia saud\u00e1vel e pot\u00e1ssio para os m\u00fasculos!" },
+      { emoji: "\uD83E\uDD55", nome: "Cenoura", certo: true, motivo: "A cenoura tem vitamina A, \u00f3tima para a vis\u00e3o e a pele!" },
+      { emoji: "\uD83E\uDD64", nome: "Refrigerante", certo: false, motivo: "Refrigerante \u00e9 ultraprocessado e tem excesso de a\u00e7\u00facar!" },
+      { emoji: "\uD83C\uDF5F", nome: "Batata frita", certo: false, motivo: "Fritura de pacote tem excesso de gordura e s\u00f3dio!" }
     ]
   },
   {
     numero: 2,
-    titulo: "Coma alimentos ricos em PROTEÍNAS (Construtores)",
+    titulo: "Coma alimentos ricos em PROTE\u00cdNAS (Construtores)",
     velocidadeVilao: 820,
     quantidadeViloes: 1,
     itens: [
-      { emoji: "🥚", nome: "Ovo", certo: true, motivo: "O ovo é uma excelente fonte de proteínas para formar músculos!" },
-      { emoji: "🫘", nome: "Feijão", certo: true, motivo: "O feijão fornece proteína vegetal e ferro contra a anemia!" },
-      { emoji: "🐟", nome: "Peixe", certo: true, motivo: "O peixe tem proteínas leves e gorduras boas para o cérebro!" },
-      { emoji: "🥛", nome: "Leite", certo: true, motivo: "O leite traz proteínas e cálcio para deixar os ossos fortes!" },
-      { emoji: "🍭", nome: "Pirulito", certo: false, motivo: "Pirulito é só açúcar puro e não ajuda a construir o corpo!" },
-      { emoji: "🍩", nome: "Rosquinha doce", certo: false, motivo: "Tem muito açúcar e gordura, sem proteínas suficientes!" }
+      { emoji: "\uD83E\uDD5A", nome: "Ovo", certo: true, motivo: "O ovo \u00e9 uma excelente fonte de prote\u00ednas para formar m\u00fasculos!" },
+      { emoji: "\uD83E\uDED8", nome: "Feij\u00e3o", certo: true, motivo: "O feij\u00e3o fornece prote\u00edna vegetal e ferro contra a anemia!" },
+      { emoji: "\uD83D\uDC1F", nome: "Peixe", certo: true, motivo: "O peixe tem prote\u00ednas leves e gorduras boas para o c\u00e9rebro!" },
+      { emoji: "\uD83E\uDD5B", nome: "Leite", certo: true, motivo: "O leite traz prote\u00ednas e c\u00e1lcio para deixar os ossos fortes!" },
+      { emoji: "\uD83C\uDF6D", nome: "Pirulito", certo: false, motivo: "Pirulito \u00e9 s\u00f3 a\u00e7\u00facar puro e n\u00e3o ajuda a construir o corpo!" },
+      { emoji: "\uD83C\uDF69", nome: "Rosquinha doce", certo: false, motivo: "Tem muito a\u00e7\u00facar e gordura, sem prote\u00ednas suficientes!" }
     ]
   },
   {
@@ -79,12 +75,12 @@ const RODADAS = [
     velocidadeVilao: 750,
     quantidadeViloes: 2,
     itens: [
-      { emoji: "🍚", nome: "Arroz", certo: true, motivo: "O arroz dá energia duradoura para estudar e brincar!" },
-      { emoji: "🌽", nome: "Milho", certo: true, motivo: "O milho é um alimento natural rico em carboidratos e fibras!" },
-      { emoji: "🥔", nome: "Batata cozida", certo: true, motivo: "A batata cozida fornece energia saudável sem excesso de óleo!" },
-      { emoji: "🍞", nome: "Pão integral", certo: true, motivo: "O pão integral libera energia aos poucos e tem fibras!" },
-      { emoji: "🧁", nome: "Bolinho recheado", certo: false, motivo: "Bolinhos industrializados têm açúcar e conservantes em excesso!" },
-      { emoji: "🍫", nome: "Chocolate ao leite", certo: false, motivo: "Em excesso, traz muito açúcar e gordura saturada!" }
+      { emoji: "\uD83C\uDF5A", nome: "Arroz", certo: true, motivo: "O arroz d\u00e1 energia duradoura para estudar e brincar!" },
+      { emoji: "\uD83C\uDF3D", nome: "Milho", certo: true, motivo: "O milho \u00e9 um alimento natural rico em carboidratos e fibras!" },
+      { emoji: "\uD83E\uDD54", nome: "Batata cozida", certo: true, motivo: "A batata cozida fornece energia saud\u00e1vel sem excesso de \u00f3leo!" },
+      { emoji: "\uD83C\uDF5E", nome: "P\u00e3o integral", certo: true, motivo: "O p\u00e3o integral libera energia aos poucos e tem fibras!" },
+      { emoji: "\uD83E\uDDC1", nome: "Bolinho recheado", certo: false, motivo: "Bolinhos industrializados t\u00eam a\u00e7\u00facar e conservantes em excesso!" },
+      { emoji: "\uD83C\uDF6B", nome: "Chocolate ao leite", certo: false, motivo: "Em excesso, traz muito a\u00e7\u00facar e gordura saturada!" }
     ]
   },
   {
@@ -93,12 +89,12 @@ const RODADAS = [
     velocidadeVilao: 680,
     quantidadeViloes: 2,
     itens: [
-      { emoji: "🍉", nome: "Melancia", certo: true, motivo: "A melancia é in natura e hidrata o corpo com muita água!" },
-      { emoji: "🍅", nome: "Tomate", certo: true, motivo: "O tomate vem direto da planta, sem aditivos químicos!" },
-      { emoji: "🥑", nome: "Abacate", certo: true, motivo: "O abacate é natural e tem gorduras boas para o coração!" },
-      { emoji: "🍇", nome: "Uva", certo: true, motivo: "A uva é uma fruta natural cheia de antioxidantes!" },
-      { emoji: "🌭", nome: "Salsicha", certo: false, motivo: "Salsicha é um embutido ultraprocessado com muito sódio!" },
-      { emoji: "🧃", nome: "Suco de caixinha", certo: false, motivo: "Sucos de caixinha costumam ter açúcar adicionado e corantes!" }
+      { emoji: "\uD83C\uDF49", nome: "Melancia", certo: true, motivo: "A melancia \u00e9 in natura e hidrata o corpo com muita \u00e1gua!" },
+      { emoji: "\uD83C\uDF45", nome: "Tomate", certo: true, motivo: "O tomate vem direto da planta, sem aditivos qu\u00edmicos!" },
+      { emoji: "\uD83E\uDD51", nome: "Abacate", certo: true, motivo: "O abacate \u00e9 natural e tem gorduras boas para o cora\u00e7\u00e3o!" },
+      { emoji: "\uD83C\uDF47", nome: "Uva", certo: true, motivo: "A uva \u00e9 uma fruta natural cheia de antioxidantes!" },
+      { emoji: "\uD83C\uDF2D", nome: "Salsicha", certo: false, motivo: "Salsicha \u00e9 um embutido ultraprocessado com muito s\u00f3dio!" },
+      { emoji: "\uD83E\uDDC3", nome: "Suco de caixinha", certo: false, motivo: "Sucos de caixinha costumam ter a\u00e7\u00facar adicionado e corantes!" }
     ]
   },
   {
@@ -107,18 +103,17 @@ const RODADAS = [
     velocidadeVilao: 620,
     quantidadeViloes: 3,
     itens: [
-      { emoji: "🥗", nome: "Salada verde", certo: true, motivo: "Folhas verdes regulam o intestino e trazem vitaminas!" },
-      { emoji: "🍗", nome: "Frango grelhado", certo: true, motivo: "Frango grelhado garante proteínas sem excesso de óleo!" },
-      { emoji: "🍊", nome: "Laranja", certo: true, motivo: "A laranja tem vitamina C, que ajuda na absorção de ferro!" },
-      { emoji: "🥜", nome: "Castanhas", certo: true, motivo: "Castanhas dão energia e gorduras saudáveis!" },
-      { emoji: "💧", nome: "Água", certo: true, motivo: "A água é essencial para todas as reações do nosso corpo!" },
-      { emoji: "🍔", nome: "Fast-food", certo: false, motivo: "Lanches ultraprocessados têm excesso de sal e gorduras ruins!" },
-      { emoji: "🍬", nome: "Bala", certo: false, motivo: "Balas causam picos de açúcar no sangue e cáries!" }
+      { emoji: "\uD83E\uDD57", nome: "Salada verde", certo: true, motivo: "Folhas verdes regulam o intestino e trazem vitaminas!" },
+      { emoji: "\uD83C\uDF57", nome: "Frango grelhado", certo: true, motivo: "Frango grelhado garante prote\u00ednas sem excesso de \u00f3leo!" },
+      { emoji: "\uD83C\uDF4A", nome: "Laranja", certo: true, motivo: "A laranja tem vitamina C, que ajuda na absor\u00e7\u00e3o de ferro!" },
+      { emoji: "\uD83E\uDD5C", nome: "Castanhas", certo: true, motivo: "Castanhas d\u00e3o energia e gorduras saud\u00e1veis!" },
+      { emoji: "\uD83D\uDCA7", nome: "\u00c1gua", certo: true, motivo: "A \u00e1gua \u00e9 essencial para todas as rea\u00e7\u00f5es do nosso corpo!" },
+      { emoji: "\uD83C\uDF54", nome: "Fast-food", certo: false, motivo: "Lanches ultraprocessados t\u00eam excesso de sal e gorduras ruins!" },
+      { emoji: "\uD83C\uDF6C", nome: "Bala", certo: false, motivo: "Balas causam picos de a\u00e7\u00facar no sangue e c\u00e1ries!" }
     ]
   }
 ];
 
-// Estado atual do jogo
 let estado = {
   jogando: false,
   indiceRodada: 0,
@@ -134,7 +129,6 @@ let estado = {
   idAnimacao: null
 };
 
-// Posições livres no labirinto para espalhar os bichinhos
 const POSICOES_LIVRES = [
   { col: 3, lin: 1 }, { col: 7, lin: 1 }, { col: 9, lin: 1 },
   { col: 1, lin: 3 }, { col: 4, lin: 3 }, { col: 6, lin: 3 }, { col: 9, lin: 3 },
@@ -142,37 +136,35 @@ const POSICOES_LIVRES = [
   { col: 1, lin: 7 }, { col: 4, lin: 7 }, { col: 6, lin: 7 }, { col: 9, lin: 7 }
 ];
 
-// Embaralha uma lista de forma aleatória
 function embaralhar(lista) {
-  const copia = [...lista];
+  const copia = lista.slice();
   for (let i = copia.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copia[i], copia[j]] = [copia[j], copia[i]];
+    const temp = copia[i];
+    copia[i] = copia[j];
+    copia[j] = temp;
   }
   return copia;
 }
 
-// Atualiza a barra educativa com cor de acerto, erro ou neutro
-function mostrarFeedback(texto, tipo = "neutro") {
+function mostrarFeedback(texto, tipo) {
   barraFeedback.textContent = texto;
-  barraFeedback.className = `barra-feedback ${tipo}`;
+  barraFeedback.className = "barra-feedback " + (tipo || "neutro");
 }
 
-// Atualiza os textos do placar no topo
 function atualizarPlacar() {
   const rodadaAtual = RODADAS[estado.indiceRodada];
-  textoRodada.textContent = `${estado.indiceRodada + 1}/${RODADAS.length}`;
+  textoRodada.textContent = (estado.indiceRodada + 1) + "/" + RODADAS.length;
   textoPontos.textContent = estado.pontos;
-  textoVidas.textContent = "❤️".repeat(Math.max(0, estado.vidas)) || "💔";
+  textoVidas.textContent = estado.vidas > 0 ? "\u2764\uFE0F".repeat(estado.vidas) : "\uD83D\uDC94";
 
   if (rodadaAtual) {
     textoDesafio.textContent = rodadaAtual.titulo;
-    const faltam = estado.bichosAlimentos.filter(item => item.certo).length;
+    const faltam = estado.bichosAlimentos.filter(function(item) { return item.certo; }).length;
     textoRestantes.textContent = faltam;
   }
 }
 
-// Prepara os bichinhos dos alimentos e os vilões da rodada atual
 function carregarRodada(indice) {
   estado.indiceRodada = indice;
   estado.jogador = { col: 1, lin: 1, bocaAberta: true };
@@ -180,34 +172,38 @@ function carregarRodada(indice) {
   const dadosRodada = RODADAS[indice];
   const locais = embaralhar(POSICOES_LIVRES);
 
-  // Cria os bichinhos dos alimentos (alguns andam devagar pelo labirinto)
-  estado.bichosAlimentos = dadosRodada.itens.map((item, idx) => {
+  estado.bichosAlimentos = dadosRodada.itens.map(function(item, idx) {
     const pos = locais[idx % locais.length];
     return {
-      ...item,
+      emoji: item.emoji,
+      nome: item.nome,
+      certo: item.certo,
+      motivo: item.motivo,
       col: pos.col,
       lin: pos.lin
     };
   });
 
-  // Cria os bicho-vilões (Excesso de Açúcar e Gordura) nos cantos distantes
   const cantosViloes = [
-    { col: 9, lin: 7, emoji: "👾" },
-    { col: 9, lin: 1, emoji: "🦠" },
-    { col: 1, lin: 7, emoji: "👹" }
+    { col: 9, lin: 7, emoji: "\uD83D\uDC7E" },
+    { col: 9, lin: 1, emoji: "\uD83E\uDDA0" },
+    { col: 1, lin: 7, emoji: "\uD83D\uDC79" }
   ];
 
   estado.viloes = [];
   for (let i = 0; i < dadosRodada.quantidadeViloes; i++) {
-    estado.viloes.push({ ...cantosViloes[i] });
+    estado.viloes.push({
+      col: cantosViloes[i].col,
+      lin: cantosViloes[i].lin,
+      emoji: cantosViloes[i].emoji
+    });
   }
 
   atualizarPlacar();
-  mostrarFeedback(`Fase ${indice + 1}: ${dadosRodada.titulo}`, "neutro");
+  mostrarFeedback("Fase " + (indice + 1) + ": " + dadosRodada.titulo, "neutro");
   avisarAlturaPortal();
 }
 
-// Inicia uma nova partida do zero
 function iniciarJogo() {
   estado.jogando = true;
   estado.pontos = 0;
@@ -226,22 +222,20 @@ function iniciarJogo() {
   estado.idAnimacao = requestAnimationFrame(cicloDoJogo);
 }
 
-// Finaliza o jogo (vitória ou derrota) e avisa o portal
 function encerrarJogo(venceu) {
   estado.jogando = false;
   const tempoTotalMs = Date.now() - estado.tempoInicio;
   const segundos = Math.round(tempoTotalMs / 1000);
 
-  tituloFim.textContent = venceu ? "🏆 Parabéns! Você zerou o Pac-Nutri!" : "💔 Fim de Jogo!";
+  tituloFim.textContent = venceu ? "\uD83C\uDFC6 Parab\u00e9ns! Voc\u00ea zerou o Pac-Nutri!" : "\uD83D\uDC94 Fim de Jogo!";
   resumoFim.textContent = venceu
-    ? "Você completou todas as 5 fases e mostrou que manda bem em alimentação saudável!"
+    ? "Voc\u00ea completou todas as 5 fases e mostrou que manda bem em alimenta\u00e7\u00e3o saud\u00e1vel!"
     : "Os alimentos ultraprocessados venceram desta vez. Que tal tentar de novo?";
 
   pontosFinais.textContent = estado.pontos;
-  tempoFinal.textContent = `${segundos}s`;
+  tempoFinal.textContent = segundos + "s";
   overlayFim.classList.remove("oculto");
 
-  // Envia o resultado final para o portal escolar
   window.parent.postMessage({
     type: "vrgame:finish",
     score: estado.pontos,
@@ -253,13 +247,11 @@ function encerrarJogo(venceu) {
   avisarAlturaPortal();
 }
 
-// Verifica se uma posição no mapa é corredor livre
 function podeAndar(col, lin) {
   if (lin < 0 || lin >= LINHAS || col < 0 || col >= COLUNAS) return false;
   return MAPA_BASE[lin][col] === 0;
 }
 
-// Move o personagem do jogador
 function moverJogador(direcao) {
   if (!estado.jogando) return;
 
@@ -281,7 +273,6 @@ function moverJogador(direcao) {
   }
 }
 
-// Move os bicho-vilões em direção ao jogador ou aleatoriamente
 function atualizarViloes(agora) {
   const rodadaAtual = RODADAS[estado.indiceRodada];
   if (agora - estado.ultimoMovimentoVilao < rodadaAtual.velocidadeVilao) return;
@@ -294,14 +285,15 @@ function atualizarViloes(agora) {
     { dc: 1, dl: 0 }
   ];
 
-  estado.viloes.forEach(vilao => {
-    const opcoesValidas = direcoes.filter(d => podeAndar(vilao.col + d.dc, vilao.lin + d.dl));
+  estado.viloes.forEach(function(vilao) {
+    const opcoesValidas = direcoes.filter(function(d) {
+      return podeAndar(vilao.col + d.dc, vilao.lin + d.dl);
+    });
     if (opcoesValidas.length === 0) return;
 
-    // 60% de chance de perseguir o jogador, 40% de andar aleatoriamente
     let escolha = opcoesValidas[Math.floor(Math.random() * opcoesValidas.length)];
     if (Math.random() < 0.6) {
-      opcoesValidas.sort((a, b) => {
+      opcoesValidas.sort(function(a, b) {
         const distA = Math.hypot((vilao.col + a.dc) - estado.jogador.col, (vilao.lin + a.dl) - estado.jogador.lin);
         const distB = Math.hypot((vilao.col + b.dc) - estado.jogador.col, (vilao.lin + b.dl) - estado.jogador.lin);
         return distA - distB;
@@ -316,7 +308,6 @@ function atualizarViloes(agora) {
   verificarColisoes();
 }
 
-// Faz os bichinhos dos alimentos passearem devagar pelos corredores
 function atualizarBichosAlimentos(agora) {
   if (agora - estado.ultimoMovimentoAlimento < 1400) return;
   estado.ultimoMovimentoAlimento = agora;
@@ -326,8 +317,10 @@ function atualizarBichosAlimentos(agora) {
     { dc: -1, dl: 0 }, { dc: 1, dl: 0 }
   ];
 
-  estado.bichosAlimentos.forEach(bicho => {
-    const opcoes = direcoes.filter(d => podeAndar(bicho.col + d.dc, bicho.lin + d.dl));
+  estado.bichosAlimentos.forEach(function(bicho) {
+    const opcoes = direcoes.filter(function(d) {
+      return podeAndar(bicho.col + d.dc, bicho.lin + d.dl);
+    });
     if (opcoes.length > 0 && Math.random() < 0.5) {
       const dir = opcoes[Math.floor(Math.random() * opcoes.length)];
       bicho.col += dir.dc;
@@ -338,11 +331,9 @@ function atualizarBichosAlimentos(agora) {
   verificarColisoes();
 }
 
-// Verifica se o jogador comeu algum alimento ou encostou em um vilão
 function verificarColisoes() {
   if (!estado.jogando) return;
 
-  // 1. Verifica encontro com os bichinhos dos alimentos
   for (let i = estado.bichosAlimentos.length - 1; i >= 0; i--) {
     const item = estado.bichosAlimentos[i];
     if (item.col === estado.jogador.col && item.lin === estado.jogador.lin) {
@@ -350,10 +341,10 @@ function verificarColisoes() {
 
       if (item.certo) {
         estado.pontos += 10;
-        mostrarFeedback(`✅ ${item.nome}: ${item.motivo}`, "acerto");
+        mostrarFeedback("\u2705 " + item.nome + ": " + item.motivo, "acerto");
       } else {
         estado.vidas--;
-        mostrarFeedback(`❌ Ops! ${item.nome}: ${item.motivo}`, "erro");
+        mostrarFeedback("\u274C Ops! " + item.nome + ": " + item.motivo, "erro");
       }
 
       atualizarPlacar();
@@ -363,8 +354,7 @@ function verificarColisoes() {
         return;
       }
 
-      // Verifica se comeu todos os alimentos certos da rodada
-      const faltamCertos = estado.bichosAlimentos.filter(b => b.certo).length;
+      const faltamCertos = estado.bichosAlimentos.filter(function(b) { return b.certo; }).length;
       if (faltamCertos === 0) {
         if (estado.indiceRodada + 1 < RODADAS.length) {
           carregarRodada(estado.indiceRodada + 1);
@@ -376,14 +366,15 @@ function verificarColisoes() {
     }
   }
 
-  // 2. Verifica encontro com bicho-vilão (excesso de açúcar/gordura)
   const agora = Date.now();
   if (agora > estado.invulneravelAte) {
-    const bateuVilao = estado.viloes.some(v => v.col === estado.jogador.col && v.lin === estado.jogador.lin);
+    const bateuVilao = estado.viloes.some(function(v) {
+      return v.col === estado.jogador.col && v.lin === estado.jogador.lin;
+    });
     if (bateuVilao) {
       estado.vidas--;
-      estado.invulneravelAte = agora + 1500; // 1,5 segundo de proteção após perder vida
-      mostrarFeedback("⚠️ Cuidado! Você encostou no Monstro do Excesso de Açúcar e perdeu 1 vida!", "erro");
+      estado.invulneravelAte = agora + 1500;
+      mostrarFeedback("\u26A0\uFE0F Cuidado! Voc\u00ea encostou no Monstro do Excesso de A\u00e7\u00facar e perdeu 1 vida!", "erro");
       atualizarPlacar();
 
       if (estado.vidas <= 0) {
@@ -393,16 +384,14 @@ function verificarColisoes() {
   }
 }
 
-// Desenha o labirinto, os bichinhos e o comilão na tela
 function desenhar() {
   const estilos = getComputedStyle(document.body);
-  const corPiso = estilos.getPropertyValue("--cor-piso-labirinto").trim();
-  const corParede = estilos.getPropertyValue("--cor-parede-labirinto").trim();
-  const corBordaParede = estilos.getPropertyValue("--cor-parede-borda").trim();
+  const corPiso = estilos.getPropertyValue("--cor-piso-labirinto").trim() || "#fefce8";
+  const corParede = estilos.getPropertyValue("--cor-parede-labirinto").trim() || "#15803d";
+  const corBordaParede = estilos.getPropertyValue("--cor-parede-borda").trim() || "#166534";
 
   pincel.clearRect(0, 0, tela.width, tela.height);
 
-  // Desenha o piso e as barracas da feira (paredes)
   for (let lin = 0; lin < LINHAS; lin++) {
     for (let col = 0; col < COLUNAS; col++) {
       const x = col * TAMANHO_BLOCO;
@@ -425,12 +414,10 @@ function desenhar() {
   pincel.textBaseline = "middle";
   pincel.font = "24px sans-serif";
 
-  // Desenha os bichinhos dos alimentos com patinhas
-  estado.bichosAlimentos.forEach(item => {
+  estado.bichosAlimentos.forEach(function(item) {
     const cx = item.col * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
     const cy = item.lin * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
 
-    // Desenha pezinho simples para parecer um bichinho vivo
     pincel.fillStyle = "#64748b";
     pincel.fillRect(cx - 8, cy + 12, 5, 4);
     pincel.fillRect(cx + 3, cy + 12, 5, 4);
@@ -438,18 +425,15 @@ function desenhar() {
     pincel.fillText(item.emoji, cx, cy);
   });
 
-  // Desenha os bicho-vilões
-  estado.viloes.forEach(vilao => {
+  estado.viloes.forEach(function(vilao) {
     const cx = vilao.col * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
     const cy = vilao.lin * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
     pincel.fillText(vilao.emoji, cx, cy);
   });
 
-  // Desenha o jogador (Comilão Amarelo)
   const jx = estado.jogador.col * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
   const jy = estado.jogador.lin * TAMANHO_BLOCO + TAMANHO_BLOCO / 2;
 
-  // Pisca levemente se estiver invulnerável após levar dano
   const invulneravel = Date.now() < estado.invulneravelAte;
   pincel.globalAlpha = invulneravel ? 0.5 : 1;
 
@@ -466,7 +450,6 @@ function desenhar() {
   pincel.lineWidth = 2;
   pincel.stroke();
 
-  // Olho do comilão
   pincel.fillStyle = "#1e293b";
   pincel.beginPath();
   pincel.arc(jx + 2, jy - 7, 2.5, 0, 2 * Math.PI);
@@ -475,7 +458,6 @@ function desenhar() {
   pincel.globalAlpha = 1;
 }
 
-// Loop principal do jogo
 function cicloDoJogo(agora) {
   if (!estado.jogando) return;
 
@@ -486,34 +468,31 @@ function cicloDoJogo(agora) {
   estado.idAnimacao = requestAnimationFrame(cicloDoJogo);
 }
 
-// Controles do teclado (Setas e WASD)
-window.addEventListener("keydown", (evento) => {
+window.addEventListener("keydown", function(evento) {
   const tecla = evento.key.toLowerCase();
-  if (["arrowup", "w"].includes(tecla)) {
+  if (tecla === "arrowup" || tecla === "w") {
     evento.preventDefault();
     moverJogador("cima");
-  } else if (["arrowdown", "s"].includes(tecla)) {
+  } else if (tecla === "arrowdown" || tecla === "s") {
     evento.preventDefault();
     moverJogador("baixo");
-  } else if (["arrowleft", "a"].includes(tecla)) {
+  } else if (tecla === "arrowleft" || tecla === "a") {
     evento.preventDefault();
     moverJogador("esquerda");
-  } else if (["arrowright", "d"].includes(tecla)) {
+  } else if (tecla === "arrowright" || tecla === "d") {
     evento.preventDefault();
     moverJogador("direita");
   }
 });
 
-// Controles pelos botões na tela (celular/tablet)
-botoesDirecionais.forEach(botao => {
-  botao.addEventListener("click", () => {
+botoesDirecionais.forEach(function(botao) {
+  botao.addEventListener("click", function() {
     const dir = botao.getAttribute("data-dir");
     moverJogador(dir);
     desenhar();
   });
 });
 
-// Alternar tema claro e escuro manualmente
 function aplicarTema(tema) {
   if (tema === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
@@ -523,7 +502,7 @@ function aplicarTema(tema) {
   desenhar();
 }
 
-btnTema.addEventListener("click", () => {
+btnTema.addEventListener("click", function() {
   const escuroAtivo = document.documentElement.getAttribute("data-theme") === "dark";
   aplicarTema(escuroAtivo ? "light" : "dark");
 });
@@ -531,15 +510,12 @@ btnTema.addEventListener("click", () => {
 btnIniciar.addEventListener("click", iniciarJogo);
 btnReiniciar.addEventListener("click", iniciarJogo);
 
-// ==========================================================
-// CONTRATO DE COMUNICAÇÃO COM O PORTAL ESCOLAR
-// ==========================================================
 function avisarAlturaPortal() {
   const altura = document.documentElement.scrollHeight;
   window.parent.postMessage({ type: "vrgame:resize", height: altura }, "*");
 }
 
-window.addEventListener("message", (evento) => {
+window.addEventListener("message", function(evento) {
   const dados = evento.data;
   if (!dados || typeof dados !== "object") return;
 
@@ -549,16 +525,16 @@ window.addEventListener("message", (evento) => {
 
   if (dados.type === "vrgame:fullscreen") {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen().catch(function() {});
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(function() {});
     }
   }
 });
 
 window.addEventListener("resize", avisarAlturaPortal);
 
-window.addEventListener("load", () => {
+window.addEventListener("load", function() {
   desenhar();
   window.parent.postMessage({ type: "vrgame:ready" }, "*");
   avisarAlturaPortal();
